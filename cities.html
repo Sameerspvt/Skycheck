@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cities | Sky Check</title>
+  <meta name="description" content="Pick a city to see its weather, quick facts and travel tips, and see all cities ranked from warmest to coolest.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html" class="active" aria-current="page">◎ Cities</a></li>
+        <li><a href="atmosphere.html">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html">✔ Trip Planner</a></li>
+        <li><a href="about.html">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- Page heading -->
+    <section class="page-heading" id="page-heading">
+      <p class="eyebrow">EXPLORE INDIA</p>
+      <h1>Cities</h1>
+      <p>Pick a city to see its weather, quick facts and travel tips.</p>
+    </section>
+
+    <!-- City picker -->
+    <section class="city-picker" id="city-picker">
+      <p class="eyebrow">FIND YOUR CITY</p>
+      <h2>Where are you travelling?</h2>
+      <p>Choose a city to explore its weather.</p>
+      <div class="city-links">
+        <a href="delhi.html">New Delhi</a>
+        <a href="mumbai.html">Mumbai</a>
+        <a href="hyderabad.html">Hyderabad</a>
+        <a href="lucknow.html">Lucknow</a>
+        <a href="ahmedabad.html">Ahmedabad</a>
+        <a href="bengaluru.html">Bengaluru</a>
+        <a href="kolkata.html">Kolkata</a>
+        <a href="indore.html">Indore</a>
+        <a href="chandigarh.html">Chandigarh</a>
+        <a href="chennai.html">Chennai</a>
+        <a href="pune.html">Pune</a>
+        <a href="jaipur.html">Jaipur</a>
+      </div>
+    </section>
+
+    <!-- City weather cards + ranked list -->
+    <section class="cities-layout" id="cities-layout">
+      <div class="cities-main">
+        <p class="eyebrow">EXPLORE INDIA</p>
+        <h2>Weather around you</h2>
+        <div class="card-row">
+        <a href="delhi.html" class="card city-card">📍 New Delhi <strong data-tpl="{delhi.temp}°C">26°C</strong> <span data-tpl="Min {delhi.low}°C · Max {delhi.high}°C">Min 14°C · Max 26°C</span> <em data-day="Clear sky" data-night="Clear night">Clear sky</em></a>
+        <a href="mumbai.html" class="card city-card">📍 Mumbai <strong data-tpl="{mumbai.temp}°C">30°C</strong> <span data-tpl="Min {mumbai.low}°C · Max {mumbai.high}°C">Min 24°C · Max 32°C</span> <em>Partly cloudy</em></a>
+        <a href="hyderabad.html" class="card city-card">📍 Hyderabad <strong data-tpl="{hyderabad.temp}°C">28°C</strong> <span data-tpl="Min {hyderabad.low}°C · Max {hyderabad.high}°C">Min 19°C · Max 29°C</span> <em>Sunny</em></a>
+        <a href="lucknow.html" class="card city-card">📍 Lucknow <strong data-tpl="{lucknow.temp}°C">21°C</strong> <span data-tpl="Min {lucknow.low}°C · Max {lucknow.high}°C">Min 13°C · Max 23°C</span> <em>Hazy</em></a>
+        <a href="ahmedabad.html" class="card city-card">📍 Ahmedabad <strong data-tpl="{ahmedabad.temp}°C">29°C</strong> <span data-tpl="Min {ahmedabad.low}°C · Max {ahmedabad.high}°C">Min 18°C · Max 30°C</span> <em>Sunny</em></a>
+        <a href="bengaluru.html" class="card city-card">📍 Bengaluru <strong data-tpl="{bengaluru.temp}°C">26°C</strong> <span data-tpl="Min {bengaluru.low}°C · Max {bengaluru.high}°C">Min 19°C · Max 27°C</span> <em>Partly cloudy</em></a>
+        <a href="kolkata.html" class="card city-card">📍 Kolkata <strong data-tpl="{kolkata.temp}°C">25°C</strong> <span data-tpl="Min {kolkata.low}°C · Max {kolkata.high}°C">Min 16°C · Max 27°C</span> <em>Hazy sunshine</em></a>
+        <a href="indore.html" class="card city-card">📍 Indore <strong data-tpl="{indore.temp}°C">26°C</strong> <span data-tpl="Min {indore.low}°C · Max {indore.high}°C">Min 14°C · Max 28°C</span> <em>Sunny</em></a>
+        <a href="chandigarh.html" class="card city-card">📍 Chandigarh <strong data-tpl="{chandigarh.temp}°C">19°C</strong> <span data-tpl="Min {chandigarh.low}°C · Max {chandigarh.high}°C">Min 9°C · Max 22°C</span> <em>Mist and clouds</em></a>
+        <a href="chennai.html" class="card city-card">📍 Chennai <strong data-tpl="{chennai.temp}°C">28°C</strong> <span data-tpl="Min {chennai.low}°C · Max {chennai.high}°C">Min 23°C · Max 29°C</span> <em>Light showers possible</em></a>
+        <a href="pune.html" class="card city-card">📍 Pune <strong data-tpl="{pune.temp}°C">27°C</strong> <span data-tpl="Min {pune.low}°C · Max {pune.high}°C">Min 14°C · Max 29°C</span> <em>Sunny</em></a>
+        <a href="jaipur.html" class="card city-card">📍 Jaipur <strong data-tpl="{jaipur.temp}°C">24°C</strong> <span data-tpl="Min {jaipur.low}°C · Max {jaipur.high}°C">Min 11°C · Max 26°C</span> <em>Clear sky</em></a>
+        </div>
+      </div>
+
+      <aside class="hit-list" aria-labelledby="hit-list-title">
+        <p class="eyebrow">QUICK PICKS</p>
+        <h2 id="hit-list-title">City hit list</h2>
+        <p class="note">All cities, warmest to coolest right now.</p>
+        <ol id="hit-list-items">
+          <li><a href="mumbai.html"><span class="rank">1</span><span class="name">Mumbai</span><span class="deg">30°C</span></a></li>
+          <li><a href="ahmedabad.html"><span class="rank">2</span><span class="name">Ahmedabad</span><span class="deg">29°C</span></a></li>
+          <li><a href="chennai.html"><span class="rank">3</span><span class="name">Chennai</span><span class="deg">28°C</span></a></li>
+          <li><a href="hyderabad.html"><span class="rank">4</span><span class="name">Hyderabad</span><span class="deg">28°C</span></a></li>
+          <li><a href="pune.html"><span class="rank">5</span><span class="name">Pune</span><span class="deg">27°C</span></a></li>
+          <li><a href="bengaluru.html"><span class="rank">6</span><span class="name">Bengaluru</span><span class="deg">26°C</span></a></li>
+          <li><a href="indore.html"><span class="rank">7</span><span class="name">Indore</span><span class="deg">26°C</span></a></li>
+          <li><a href="delhi.html"><span class="rank">8</span><span class="name">New Delhi</span><span class="deg">26°C</span></a></li>
+          <li><a href="kolkata.html"><span class="rank">9</span><span class="name">Kolkata</span><span class="deg">25°C</span></a></li>
+          <li><a href="jaipur.html"><span class="rank">10</span><span class="name">Jaipur</span><span class="deg">24°C</span></a></li>
+          <li><a href="lucknow.html"><span class="rank">11</span><span class="name">Lucknow</span><span class="deg">21°C</span></a></li>
+          <li><a href="chandigarh.html"><span class="rank">12</span><span class="name">Chandigarh</span><span class="deg">19°C</span></a></li>
+        </ol>
+      </aside>
+    </section>
+
+    <p class="note" style="text-align:center;">Weather values are illustrative sample data, not live readings.</p>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

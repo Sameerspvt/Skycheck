@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air &amp; Atmosphere | Sky Check</title>
+  <meta name="description" content="Air quality index, humidity, wind, visibility and pressure explained in plain language.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html">◎ Cities</a></li>
+        <li><a href="atmosphere.html" class="active" aria-current="page">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html">✔ Trip Planner</a></li>
+        <li><a href="about.html">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- Page heading -->
+    <section class="page-heading" id="page-heading">
+      <p class="eyebrow">ENVIRONMENTAL CONDITIONS</p>
+      <h1>Air &amp; Atmosphere</h1>
+      <p>A closer look at the air and conditions outside.</p>
+      <p class="location">📍 New Delhi, India</p>
+    </section>
+
+    <!-- Air quality -->
+    <section class="air-quality" id="air-quality">
+      <p class="eyebrow">AIR QUALITY</p>
+      <h2>Air Quality Index</h2>
+      <p>Illustrative AQI reading</p>
+
+      <div class="aqi-box">
+        <h3 data-tpl="{delhi.aqi} AQI">168 AQI</h3>
+        <span class="badge" data-tpl="{delhi.aqiLabel}">Moderate</span>
+        <p data-tpl="{delhi.aqiAdvice}">People with asthma or heart conditions, children and older adults may feel discomfort on long outdoor exposure.</p>
+      </div>
+
+      <!-- AQI meter: six bands on India's 0-500 scale (marker position set by script.js) -->
+      <div class="aqi-meter">
+        <div class="aqi-track">
+          <span class="aqi-marker" data-aqi-marker style="left: 33.6%;">168</span>
+        </div>
+        <div class="aqi-ticks" aria-hidden="true">
+          <span style="left: 0%;">0</span>
+          <span style="left: 10%;">50</span>
+          <span style="left: 20%;">100</span>
+          <span style="left: 40%;">200</span>
+          <span style="left: 60%;">300</span>
+          <span style="left: 80%;">400</span>
+          <span style="left: 100%;">500</span>
+        </div>
+        <small>Sample index on India's CPCB scale</small>
+      </div>
+    </section>
+
+    <!-- Atmospheric metrics -->
+    <section class="metrics" id="metrics">
+      <p class="eyebrow">ENVIRONMENTAL METRICS</p>
+      <h2>Atmospheric conditions</h2>
+      <div class="card-row">
+        <article class="card stat">
+          <span class="card-icon">💧</span>
+          <p>Humidity</p>
+          <h3 data-tpl="{delhi.humidity}%">58%</h3>
+          <small>Shows how much moisture is in the air</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">👁️</span>
+          <p>Visibility</p>
+          <h3 data-tpl="{delhi.visibility} km">8 km</h3>
+          <small>Visibility drops during fog or haze</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌧️</span>
+          <p>Precipitation</p>
+          <h3 data-tpl="{delhi.precip} mm">0 mm</h3>
+          <small>Rain or snow recorded so far</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌬️</span>
+          <p>Wind speed</p>
+          <h3 data-tpl="{delhi.wind} km/h">12 km/h</h3>
+          <small>How fast the air is moving</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🧭</span>
+          <p>Wind direction</p>
+          <h3>NW</h3>
+          <small>Wind is blowing from the north-west</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌡️</span>
+          <p>Pressure</p>
+          <h3>1013 hPa</h3>
+          <small>Weight of the air above us</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- AQI scale -->
+    <section class="aqi-scale" id="aqi-scale">
+      <h3>Understanding the AQI scale</h3>
+      <ul>
+        <li><span class="swatch" style="background: #00b050;"></span><strong>0–50:</strong> Good</li>
+        <li><span class="swatch" style="background: #92d050;"></span><strong>51–100:</strong> Satisfactory</li>
+        <li><span class="swatch" style="background: #ffd400;"></span><strong>101–200:</strong> Moderate</li>
+        <li><span class="swatch" style="background: #ff9a3c;"></span><strong>201–300:</strong> Poor</li>
+        <li><span class="swatch" style="background: #e5484d;"></span><strong>301–400:</strong> Very poor</li>
+        <li><span class="swatch" style="background: #8b1a2b;"></span><strong>401–500:</strong> Severe</li>
+      </ul>
+      <p class="note">These bands follow India's CPCB categories. The readings on this page are illustrative sample data.</p>
+    </section>
+
+    <!-- Quick guidance -->
+    <section class="guidance" id="guidance">
+      <h3>Quick weather guidance</h3>
+      <ul>
+        <li><strong>Humidity:</strong> Drink more water when the air feels damp or heavy.</li>
+        <li><strong>Visibility:</strong> Travel carefully in fog or haze.</li>
+        <li><strong>Air quality:</strong> Check the local AQI before outdoor activity.</li>
+        <li><strong>Wind:</strong> Keep wind in mind when planning outdoor plans.</li>
+      </ul>
+      <p class="note">These are general tips. Always follow current local weather and safety advisories.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check. Sample environmental readings.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

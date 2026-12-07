@@ -1,0 +1,1307 @@
+/* =====================================================
+   SKY CHECK : style.css
+   Sections:
+   1. Fonts & colour variables (change the look here)
+   2. Reset & base
+   3. Top navigation (.navbar) & top strip (.topbar)
+   4. Page layout & headings
+   5. Cards, badges, buttons
+   6. Home page
+   7. Forecast page
+   8. Air & Atmosphere page
+   9. About page
+   10. Contact page
+   11. Footer
+   12. Responsive (tablet & mobile)
+   ===================================================== */
+
+/* ---------- 1. FONTS & COLOUR VARIABLES ---------- */
+/* Fonts (DM Sans, Fraunces) are loaded by <link> tags in each page's <head> */
+
+:root {
+  --bg: #fdf6ec;            /* warm sand page background */
+  --surface: #ffffff;       /* cards */
+  --surface-soft: #fff0dc;  /* soft highlight areas */
+  --ink: #1f2a44;           /* main text */
+  --muted: #5f6784;         /* secondary text */
+  --accent: #c2410c;        /* burnt sunset orange (readable with white text) */
+  --accent-2: #5b4bdb;      /* evening indigo */
+  --line: #ecdfcc;          /* borders */
+  --shadow: 0 8px 24px rgba(31, 42, 68, 0.08);
+  --radius: 22px;
+  --hero: linear-gradient(135deg, #cf4a14 0%, #c2410c 45%, #7c2d12 100%);
+  --night: linear-gradient(145deg, #1f2a44 0%, #3a3590 100%);
+}
+
+/* Dark theme: see theme-dark.css (switched on with data-theme="dark") */
+
+/* ---------- 2. RESET & BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Fraunces", Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.8rem; margin-bottom: 6px; }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.1rem; }
+
+a { color: inherit; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+main:focus { outline: none; }
+
+/* "Skip to content" link, visible only when focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus { top: 12px; }
+
+/* People who prefer less motion get no smooth scrolling or lifting cards */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  a.card:hover, .button:hover, button[type="submit"]:hover, #ready-btn:hover,
+  #theme-toggle:hover, #menu-toggle:hover { transform: none; }
+}
+ul { list-style: none; }
+[hidden] { display: none !important; }
+
+/* ---------- 3. TOP NAVIGATION & TOP STRIP ---------- */
+/* Sticky top navigation bar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 40px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.logo::before {
+  content: "☀ ";
+}
+
+.navbar nav ul {
+  display: flex;
+  gap: 6px;
+}
+
+.navbar nav a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.navbar nav a:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.navbar nav a.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Slim strip under the navigation */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px 0;
+}
+
+.tagline {
+  font-style: italic;
+  color: var(--muted);
+}
+
+#theme-toggle,
+#menu-toggle {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+#theme-toggle:hover,
+#menu-toggle:hover {
+  background: var(--surface-soft);
+  transform: translateY(-1px);
+}
+
+#menu-toggle {
+  display: none; /* only shown on small screens */
+}
+
+/* ---------- 4. PAGE LAYOUT & HEADINGS ---------- */
+.main {
+  flex: 1;
+}
+
+.main > section {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.main > section > p {
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* Small orange label above headings */
+.main > section > p.eyebrow {
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.location,
+.date {
+  font-weight: 500;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 12px;
+}
+
+.link-more {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+.link-more:hover {
+  text-decoration: underline;
+}
+
+/* Big gradient banners at the top of each page
+   (".main >" makes these rules win over the generic section rules, so no !important is needed) */
+.main > .welcome,
+.main > .page-heading {
+  background: var(--hero);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 44px 40px;
+  box-shadow: var(--shadow);
+}
+
+.main > .welcome .eyebrow,
+.main > .page-heading .eyebrow {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.main > .welcome p,
+.main > .page-heading p {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ---------- 5. CARDS, BADGES, BUTTONS ---------- */
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+/* Only cards that are links lift on hover */
+a.card:hover {
+  transform: translateY(-4px);
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.card-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin: 6px 0 10px;
+}
+
+.tag {
+  margin-top: 10px;
+}
+
+.button,
+button[type="submit"],
+#ready-btn,
+#reset-btn {
+  display: inline-block;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button:hover,
+button[type="submit"]:hover,
+#ready-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(194, 65, 12, 0.35);
+}
+
+#reset-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+#reset-btn:hover {
+  background: var(--surface-soft);
+}
+
+/* ---------- 6. HOME PAGE ---------- */
+.city-picker {
+  text-align: center;
+}
+
+.city-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.city-links a {
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.city-links a:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Big dark weather card (Home + Forecast) */
+.main > .current-weather,
+.main > .today-summary {
+  background: var(--night);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  box-shadow: var(--shadow);
+}
+
+.main > .current-weather p,
+.main > .today-summary p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.temp-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 16px;
+}
+
+.temp {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.feels,
+.range {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.temp-box .icon {
+  font-size: 4rem;
+  margin-left: auto;
+}
+
+.main > section > p.recommendation {
+  background: var(--surface-soft);
+  padding: 14px 18px;
+  border-radius: 14px;
+  border-left: 5px solid var(--accent);
+  color: var(--ink);
+}
+
+/* Comparison table */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 10px;
+}
+
+.comparison table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+.comparison th {
+  background: var(--accent-2);
+  color: #fff;
+  text-align: left;
+  padding: 14px 18px;
+}
+
+.comparison td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.comparison tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+/* Stat cards (highlights + atmosphere) */
+.stat {
+  text-align: center;
+}
+
+.stat h3 {
+  font-size: 2rem;
+  color: var(--accent-2);
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+/* Checklist */
+.checklist fieldset {
+  border: 1px solid var(--line);
+}
+
+.checklist legend {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  padding: 0 10px;
+  color: var(--accent);
+}
+
+.checklist label {
+  display: block;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.checklist input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+}
+
+.button-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.success {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: #e3f7e8;
+  color: #1c6b34;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+/* City cards (Home "Weather around you") */
+.city-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.city-card strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2rem;
+  color: var(--accent-2);
+}
+
+.city-card span,
+.city-card em {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- SUNRISE & SUNSET CARD (city pages) ---------- */
+:root {
+  --sun-sky-top: #ffd9a0;
+  --sun-sky-bottom: #fff6e6;
+  --sun-ground: #f1d3a4;
+}
+
+.sun-card {
+  margin-top: 18px;
+  padding: 24px 24px 22px;
+  background: linear-gradient(180deg, var(--sun-sky-top), var(--sun-sky-bottom));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.sun-arc {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.sun-ground { fill: var(--sun-ground); }
+
+.sun-horizon {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.sun-arc-track {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 2.4; /* dotted path (the path is 100 units long) */
+  opacity: 0.7;
+}
+
+.sun-arc-done {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.sun-disc {
+  fill: #ffb703;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.sun-status {
+  margin: 8px 0 18px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sun-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sun-stats > div {
+  padding: 14px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.sun-stats .sun-icon {
+  display: block;
+  font-size: 1.6rem;
+}
+
+.sun-stats p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sun-stats strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .sun-card { padding: 18px 12px; }
+  .sun-stats { gap: 8px; }
+  .sun-stats strong { font-size: 1rem; }
+}
+
+/* AQI and trend callouts on city pages */
+.main > .air-quality > p.recommendation,
+.main > .trends > p.recommendation {
+  margin-top: 20px;
+}
+
+/* ---------- CITIES PAGE ---------- */
+.cities-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+.cities-layout .card-row {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+/* Ranked list of city names (the "hit list") */
+.hit-list {
+  position: sticky;
+  top: 90px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.hit-list .note {
+  margin-top: 2px;
+}
+
+.hit-list ol {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.hit-list li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 8px;
+  border-bottom: 1px dashed var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.hit-list li:last-child a {
+  border-bottom: none;
+}
+
+.hit-list li a:hover {
+  background: var(--surface-soft);
+}
+
+.hit-list .rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.hit-list li:nth-child(-n+3) .rank {
+  background: var(--accent);
+  color: #fff;
+}
+
+.hit-list .name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.hit-list .deg {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+/* ---------- 7. FORECAST PAGE ---------- */
+/* Six hourly cards fit in one row on desktop */
+.hourly .card-row {
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+}
+
+.hour {
+  text-align: center;
+}
+
+.hour h3 {
+  font-size: 1.8rem;
+}
+
+.hour small {
+  color: var(--muted);
+}
+
+/* Bar chart */
+.trends h3 {
+  margin-bottom: 4px;
+}
+
+.chart {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.chart-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px; /* same height as the bar area; axis runs 0° to 35° */
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.chart-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.bar-item {
+  display: grid;
+  grid-template-rows: 200px auto auto;
+  justify-items: center;
+  align-items: end;
+  width: 100%;
+  max-width: 70px;
+  text-align: center;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  background: linear-gradient(to top, var(--accent-2), var(--accent));
+  border-radius: 10px 10px 4px 4px;
+  transition: opacity 0.2s;
+}
+
+.bar-item:hover .bar {
+  opacity: 0.8;
+}
+
+.bar-item small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.bar-item small:first-of-type {
+  color: var(--ink);
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* 7-day list */
+.day-list li {
+  display: grid;
+  grid-template-columns: 1.4fr 60px 1.4fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.day-list .card-icon {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.day-list li strong:last-child {
+  text-align: right;
+  color: var(--accent-2);
+}
+
+/* Sun and moon */
+.sun-moon .card p {
+  margin-top: 8px;
+}
+
+/* ---------- 8. AIR & ATMOSPHERE PAGE ---------- */
+.aqi-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.aqi-box h3 {
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+.aqi-meter {
+  margin-top: 40px;
+}
+
+.aqi-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  /* India CPCB bands on a 0-500 scale: 0-50, 51-100, 101-200, 201-300, 301-400, 401-500 */
+  background: linear-gradient(to right,
+    #00b050 0 10%, #92d050 10% 20%, #ffd400 20% 40%,
+    #ff9a3c 40% 60%, #e5484d 60% 80%, #8b1a2b 80% 100%);
+}
+
+.aqi-marker {
+  position: absolute;
+  top: -36px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.aqi-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+  border-bottom: 0;
+}
+
+.aqi-ticks {
+  position: relative;
+  height: 1.3em;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.aqi-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.aqi-ticks span:first-child { transform: none; }
+.aqi-ticks span:last-child { transform: translateX(-100%); }
+
+.aqi-meter small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.main > .aqi-scale,
+.main > .guidance {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+/* Boxed sections: same left and right edges as the cards above them */
+.main > .aqi-scale,
+.main > .guidance,
+.main > .about-intro {
+  width: calc(100% - 48px);
+  max-width: 1052px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+
+.aqi-scale li,
+.guidance li {
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.aqi-scale li:last-child,
+.guidance li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- 9. ABOUT PAGE ---------- */
+.main > .about-intro {
+  text-align: center;
+  background: var(--surface-soft);
+  border-radius: var(--radius);
+  padding: 44px 24px;
+}
+
+.about-intro p {
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-intro .button {
+  margin-top: 10px;
+}
+
+.about-purpose .card {
+  margin-top: 18px;
+}
+
+/* ---------- 10. CONTACT PAGE ---------- */
+.contact-intro {
+  text-align: center;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-top: 14px;
+}
+
+.contact-form label {
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form button[type="submit"] {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+/* ---------- 11. FOOTER ---------- */
+footer {
+  margin-top: 60px;
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+footer .note {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  color: #fff;
+  margin-top: 18px;
+}
+
+/* ---------- 11b. CITY PAGES (Mumbai, Hyderabad, ...) ---------- */
+/* Banner: a soft sea-glow circle in the corner */
+.city-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.city-banner::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Quick-fact tiles */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.fact {
+  background: var(--surface-soft);
+  border-left: 5px solid var(--accent);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.fact dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.fact dd {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* "Back to Home" and "Full forecast" links */
+.back-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- 12. RESPONSIVE ---------- */
+/* With 7 menu links, tighten the bar on mid-size screens so it stays on one line */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 14px 24px;
+    gap: 12px;
+  }
+
+  .navbar nav ul {
+    gap: 2px;
+  }
+
+  .navbar nav a {
+    padding: 8px 11px;
+    font-size: 0.93rem;
+    white-space: nowrap;
+  }
+}
+
+/* With 7 menu links the bar needs the ☰ menu a little earlier than before */
+@media (max-width: 1020px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 20px;
+  }
+
+  /* Menu is hidden until the ☰ button adds the "open" class (script.js) */
+  .navbar nav {
+    display: none;
+    width: 100%;
+  }
+
+  .navbar.open nav {
+    display: block;
+  }
+
+  .navbar nav ul {
+    flex-direction: column;
+  }
+
+  #menu-toggle {
+    display: inline-block;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .cities-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hit-list {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+
+  .main > .welcome,
+  .main > .page-heading,
+  .main > .current-weather,
+  .main > .today-summary {
+    padding: 28px 22px;
+  }
+
+  .temp { font-size: 3.4rem; }
+  .temp-box .icon { margin-left: 0; }
+
+  .day-list li {
+    grid-template-columns: 1fr 40px auto; /* day | icon | temperatures (condition text is hidden) */
+  }
+
+  .day-list li span:nth-child(3) {
+    display: none;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .chart-scale { display: none; }
+}
+
+/* ---------- 13. TRIP PLANNER PAGE ---------- */
+.planner-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  margin-top: 14px;
+}
+
+.planner-form label {
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.planner-form input,
+.planner-form select,
+.planner-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.planner-form input:focus,
+.planner-form select:focus,
+.planner-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.planner-form textarea {
+  resize: vertical;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 18px;
+}
+
+.planner-form button[type="submit"] {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+.planner-form button[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Results */
+.planner-results > * {
+  margin-bottom: 22px;
+}
+
+.main > section > p.planner-message {
+  background: var(--surface-soft);
+  border-left: 5px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px 20px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.place-card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.place-photo {
+  width: 260px;
+  max-width: 40%;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.place-body {
+  flex: 1;
+}
+
+.place-desc {
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.glance-list li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.glance-list li:last-child {
+  border-bottom: none;
+}
+
+.itinerary .day-card {
+  margin-top: 14px;
+}
+
+.day-points {
+  list-style: disc;
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.day-points li {
+  padding: 3px 0;
+}
+
+.day-points a,
+.place-body a {
+  color: var(--accent-2);
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .place-card {
+    flex-direction: column;
+  }
+  .place-photo {
+    max-width: 100%;
+    width: 100%;
+  }
+}

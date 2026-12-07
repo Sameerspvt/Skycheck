@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Sky Check</title>
+  <meta name="description" content="About Sky Check, a college project that puts weather, forecasts and air quality in one easy place.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html">◎ Cities</a></li>
+        <li><a href="atmosphere.html">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html">✔ Trip Planner</a></li>
+        <li><a href="about.html" class="active" aria-current="page">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- Page heading -->
+    <section class="page-heading" id="page-heading">
+      <p class="eyebrow">GET TO KNOW US</p>
+      <h1>About Sky Check</h1>
+      <p>A simple way to be ready for your day.</p>
+    </section>
+
+    <!-- Welcome / intro -->
+    <section class="about-intro" id="about-intro">
+      <span class="card-icon">🌤️</span>
+      <p class="eyebrow">WELCOME TO SKY CHECK</p>
+      <h2>Every good day starts with a plan.</h2>
+      <p>Sky Check puts city weather summaries, forecasts and air quality details in one easy place, so you can decide what to wear, carry and do before you step out.</p>
+      <a href="index.html" class="button">Explore Dashboard</a>
+    </section>
+
+    <!-- Purpose -->
+    <section class="about-purpose" id="about-purpose">
+      <p class="eyebrow">OUR PURPOSE</p>
+      <h2>Why Sky Check?</h2>
+
+      <article class="card">
+        <h3>Weather made simple</h3>
+        <p>Weather information can feel confusing. Sky Check keeps things clear and well organised, whether you want a quick look at one city or a detailed forecast.</p>
+      </article>
+
+      <article class="card">
+        <h3>Important project note</h3>
+        <p>This is a college project built with HTML, CSS and JavaScript. It is not connected to a live weather service, so every reading shown is sample data. Please do not use it for real travel or safety decisions. The Trip Planner is the one live part: it fetches place details from Wikipedia, so it needs an internet connection.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mumbai Weather | Sky Check</title>
+  <meta name="description" content="Today's weather in Mumbai with highlights, quick facts and travel tips.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html">◎ Cities</a></li>
+        <li><a href="atmosphere.html">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html">✔ Trip Planner</a></li>
+        <li><a href="about.html">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- City banner -->
+    <section class="page-heading city-banner" id="page-heading">
+      <p class="eyebrow">CITY WEATHER</p>
+      <h1>Mumbai Weather</h1>
+      <p>Your weather update for Mumbai, Maharashtra.</p>
+      <p class="location">📍 Mumbai, India</p>
+      <p class="date" data-tpl="{date.short}">SUNDAY, DECEMBER 6</p>
+    </section>
+
+    <!-- Current weather -->
+    <section class="current-weather" id="current-weather">
+      <h2 data-day="Coastal skies, warm sunshine." data-night="Coastal skies, a warm night.">Coastal skies, warm sunshine.</h2>
+      <p data-day="Enjoy the lively sea-side atmosphere of the city by the Arabian Sea." data-night="The sea breeze keeps the night pleasant.">Enjoy the lively sea-side atmosphere of the city by the Arabian Sea.</p>
+      <div class="temp-box">
+        <span class="temp" data-tpl="{mumbai.temp}°C">30°C</span>
+        <span class="feels" data-tpl="Feels like {mumbai.feels}°C">Feels like 32°C</span>
+        <span class="range" data-tpl="↑ {mumbai.high}°C &nbsp; ↓ {mumbai.low}°C">↑ 32°C &nbsp; ↓ 24°C</span>
+        <span class="icon" data-day="🌤️" data-night="🌙">🌤️</span>
+      </div>
+    </section>
+
+    <!-- Today's highlights -->
+    <section class="highlights" id="highlights">
+      <p class="eyebrow">AT A GLANCE</p>
+      <h2>Today's highlights</h2>
+      <div class="card-row">
+        <article class="card stat">
+          <span class="card-icon">💧</span>
+          <p>Humidity</p>
+          <h3 data-tpl="{mumbai.humidity}%">76%</h3>
+          <small>Quite humid</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌬️</span>
+          <p>Wind speed</p>
+          <h3 data-tpl="{mumbai.wind} km/h">18 km/h</h3>
+          <small>Coastal breeze</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌧️</span>
+          <p>Precipitation</p>
+          <h3 data-tpl="{mumbai.precip} mm">0 mm</h3>
+          <small>No precipitation expected</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">👁️</span>
+          <p>Visibility</p>
+          <h3 data-tpl="{mumbai.visibility} km">6 km</h3>
+          <small>Good visibility</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- Air quality (same graphic as the Air & Atmosphere page, with Mumbai's own reading) -->
+    <section class="air-quality" id="air-quality">
+      <p class="eyebrow">AIR QUALITY</p>
+      <h2>Mumbai air quality</h2>
+      <p>Illustrative AQI reading for Mumbai</p>
+
+      <div class="aqi-box">
+        <h3 data-tpl="{mumbai.aqi} AQI">112 AQI</h3>
+        <span class="badge" data-tpl="{mumbai.aqiLabel}">Moderate</span>
+        <p data-tpl="{mumbai.aqiAdvice}">People with asthma or heart conditions, children and older adults may feel discomfort on long outdoor exposure.</p>
+      </div>
+
+      <div class="aqi-meter">
+        <div class="aqi-track">
+          <span class="aqi-marker" data-aqi-marker="mumbai" style="left: 22.4%;">112</span>
+        </div>
+        <div class="aqi-ticks" aria-hidden="true">
+          <span style="left: 0%;">0</span>
+          <span style="left: 10%;">50</span>
+          <span style="left: 20%;">100</span>
+          <span style="left: 40%;">200</span>
+          <span style="left: 60%;">300</span>
+          <span style="left: 80%;">400</span>
+          <span style="left: 100%;">500</span>
+        </div>
+        <small>Sample index on India's CPCB scale</small>
+      </div>
+      <p class="recommendation">Sea breezes usually keep Mumbai's air moving, though traffic and construction dust can push readings up in busy areas.</p>
+    </section>
+
+    <!-- Temperature trend (same chart as the Forecast page, with Mumbai's own temperatures) -->
+    <section class="trends" id="trends">
+      <p class="eyebrow">WEATHER ANALYSIS</p>
+      <h2>Mumbai temperature trend</h2>
+      <p>Today's temperature throughout the day</p>
+      <span class="badge">Today, every 3 hours</span>
+
+      <div class="chart" id="chart" data-city="mumbai">
+        <div class="chart-scale" aria-hidden="true">
+          <span>35°</span>
+          <span>28°</span>
+          <span>21°</span>
+          <span>14°</span>
+          <span>7°</span>
+          <span>0°</span>
+        </div>
+        <div class="chart-bars" id="chart-bars">
+          <div class="bar-item"><span class="bar" style="height: 68.6%;"></span><small>24°</small><small>6 AM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 77.1%;"></span><small>27°</small><small>9 AM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 88.6%;"></span><small>31°</small><small>12 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 88.6%;"></span><small>31°</small><small>3 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 82.9%;"></span><small>29°</small><small>6 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 77.1%;"></span><small>27°</small><small>9 PM</small></div>
+        </div>
+      </div>
+      <p class="note">Temperature · Illustrative forecast data</p>
+      <p class="recommendation" data-tpl="{mumbai.trendText} The sea keeps the day warm and steady, with a gentle rise towards the afternoon.">Mumbai starts the day near 24° around 5 AM, warms to a high of 32° by 1 PM, then eases back to 27° by 9 PM. The sea keeps the day warm and steady, with a gentle rise towards the afternoon.</p>
+    </section>
+
+    <!-- Quick facts about the city -->
+    <section class="city-facts" id="city-facts">
+      <p class="eyebrow">KNOW THE CITY</p>
+      <h2>Mumbai quick facts</h2>
+      <dl class="fact-grid">
+        <div class="fact">
+          <dt>📍 State</dt>
+          <dd>Maharashtra</dd>
+        </div>
+        <div class="fact">
+          <dt>🌊 Located on</dt>
+          <dd>The Arabian Sea coast</dd>
+        </div>
+        <div class="fact">
+          <dt>🗓️ Best time to visit</dt>
+          <dd>November to February</dd>
+        </div>
+        <div class="fact">
+          <dt>🏛️ Famous for</dt>
+          <dd>Gateway of India, Marine Drive and street food</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Travel tips -->
+    <section class="city-tips" id="city-tips">
+      <p class="eyebrow">BEFORE YOU GO</p>
+      <h2>Travel tips for today</h2>
+      <div class="card-row">
+        <article class="card">
+          <span class="card-icon">👕</span>
+          <h4>Dress light</h4>
+          <p>Light cotton clothes keep you comfortable in the warm, humid air.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🧴</span>
+          <h4>Sun protection</h4>
+          <p>Carry sunscreen and sunglasses, especially near the sea front.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🥤</span>
+          <h4>Stay hydrated</h4>
+          <p>Humidity is high, so keep a water bottle with you while exploring.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🌅</span>
+          <h4>Evening walk</h4>
+          <p>A walk along Marine Drive at sunset is a lovely way to end the day.</p>
+        </article>
+      </div>
+      <p class="note">Weather values are illustrative sample data, not live readings.</p>
+    </section>
+
+    <!-- Sunrise and sunset -->
+    <section class="sun-times" id="sun-times">
+      <p class="eyebrow">DAYLIGHT</p>
+      <h2>Mumbai sunrise &amp; sunset</h2>
+      <p>Today's sun timings for Mumbai</p>
+
+      <div class="sun-card" id="sun-card" data-city="mumbai">
+        <svg class="sun-arc" viewBox="0 0 400 170" role="img" aria-label="The sun's path across the sky">
+          <defs>
+            <radialGradient id="sun-glow">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect class="sun-ground" x="0" y="140" width="400" height="30"/>
+          <path class="sun-arc-track" pathLength="100" d="M 30 140 A 170 110 0 0 1 370 140"/>
+          <path class="sun-arc-done" id="sun-arc-done" pathLength="100" stroke-dasharray="50 100" d="M 30 140 A 170 110 0 0 1 370 140"/>
+          <line class="sun-horizon" x1="0" y1="140" x2="400" y2="140"/>
+          <g id="sun-marker" transform="translate(200 30)">
+            <circle r="30" fill="url(#sun-glow)"/>
+            <circle class="sun-disc" r="11"/>
+          </g>
+          <text id="moon-marker" x="200" y="42" text-anchor="middle" font-size="26" style="display: none;">🌙</text>
+        </svg>
+
+        <p class="sun-status" id="sun-status">Sunrise at 07:03 AM and sunset at 06:06 PM.</p>
+
+        <div class="sun-stats">
+          <div><span class="sun-icon" aria-hidden="true">🌅</span><p>Sunrise</p><strong id="sun-rise">07:03 AM</strong></div>
+          <div><span class="sun-icon" aria-hidden="true">🌇</span><p>Sunset</p><strong id="sun-set">06:06 PM</strong></div>
+          <div><span class="sun-icon" aria-hidden="true">⏳</span><p>Daylight</p><strong id="sun-length">11 h 03 min</strong></div>
+        </div>
+      </div>
+      <p class="note">Sun times are approximate sample values for early December.</p>
+    </section>
+
+    <!-- Navigation links -->
+    <section class="back-row" id="back-row">
+      <a href="index.html" class="link-more">← Back to Home</a>
+      <a href="forecast.html" class="link-more">Full forecast →</a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check. Plan better, wherever you go.</p>
+    <p class="note">Weather values shown are illustrative sample data.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

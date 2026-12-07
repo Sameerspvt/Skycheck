@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Delhi Weather | Sky Check</title>
+  <meta name="description" content="Today's weather in New Delhi with highlights, air quality, temperature trend, quick facts and travel tips.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html">◎ Cities</a></li>
+        <li><a href="atmosphere.html">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html">✔ Trip Planner</a></li>
+        <li><a href="about.html">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- City banner -->
+    <section class="page-heading city-banner" id="page-heading">
+      <p class="eyebrow">CITY WEATHER</p>
+      <h1>New Delhi Weather</h1>
+      <p>Your weather update for New Delhi, Delhi.</p>
+      <p class="location">📍 New Delhi, India</p>
+      <p class="date" data-tpl="{date.short}">SUNDAY, DECEMBER 6</p>
+    </section>
+
+    <!-- Current weather -->
+    <section class="current-weather" id="current-weather">
+      <h2 data-day="Clear skies, beautiful day." data-night="Clear skies, a calm evening.">Clear skies, beautiful day.</h2>
+      <p data-day="A lovely day to step outside and explore India's capital." data-night="A peaceful evening to relax or take a short walk.">A lovely day to step outside and explore India's capital.</p>
+      <div class="temp-box">
+        <span class="temp" data-tpl="{delhi.temp}°C">26°C</span>
+        <span class="feels" data-tpl="Feels like {delhi.feels}°C">Feels like 27°C</span>
+        <span class="range" data-tpl="↑ {delhi.high}°C &nbsp; ↓ {delhi.low}°C">↑ 26°C &nbsp; ↓ 14°C</span>
+        <span class="icon" data-day="☀️" data-night="🌙">☀️</span>
+      </div>
+    </section>
+
+    <!-- Today's highlights -->
+    <section class="highlights" id="highlights">
+      <p class="eyebrow">AT A GLANCE</p>
+      <h2>Today's highlights</h2>
+      <div class="card-row">
+        <article class="card stat">
+          <span class="card-icon">💧</span>
+          <p>Humidity</p>
+          <h3 data-tpl="{delhi.humidity}%">58%</h3>
+          <small>Comfortable levels</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌬️</span>
+          <p>Wind speed</p>
+          <h3 data-tpl="{delhi.wind} km/h">12 km/h</h3>
+          <small>Light breeze</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌧️</span>
+          <p>Precipitation</p>
+          <h3 data-tpl="{delhi.precip} mm">0 mm</h3>
+          <small>No precipitation expected</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">👁️</span>
+          <p>Visibility</p>
+          <h3 data-tpl="{delhi.visibility} km">8 km</h3>
+          <small>Good visibility</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- Air quality (same graphic as the Air & Atmosphere page, with New Delhi's own reading) -->
+    <section class="air-quality" id="air-quality">
+      <p class="eyebrow">AIR QUALITY</p>
+      <h2>New Delhi air quality</h2>
+      <p>Illustrative AQI reading for New Delhi</p>
+
+      <div class="aqi-box">
+        <h3 data-tpl="{delhi.aqi} AQI">168 AQI</h3>
+        <span class="badge" data-tpl="{delhi.aqiLabel}">Moderate</span>
+        <p data-tpl="{delhi.aqiAdvice}">People with asthma or heart conditions, children and older adults may feel discomfort on long outdoor exposure.</p>
+      </div>
+
+      <div class="aqi-meter">
+        <div class="aqi-track">
+          <span class="aqi-marker" data-aqi-marker="delhi" style="left: 33.6%;">168</span>
+        </div>
+        <div class="aqi-ticks" aria-hidden="true">
+          <span style="left: 0%;">0</span>
+          <span style="left: 10%;">50</span>
+          <span style="left: 20%;">100</span>
+          <span style="left: 40%;">200</span>
+          <span style="left: 60%;">300</span>
+          <span style="left: 80%;">400</span>
+          <span style="left: 100%;">500</span>
+        </div>
+        <small>Sample index on India's CPCB scale</small>
+      </div>
+      <p class="recommendation">Winter air in Delhi often traps pollution close to the ground, so readings tend to be higher in the early morning and late evening.</p>
+    </section>
+
+    <!-- Temperature trend (same chart as the Forecast page, with New Delhi's own temperatures) -->
+    <section class="trends" id="trends">
+      <p class="eyebrow">WEATHER ANALYSIS</p>
+      <h2>New Delhi temperature trend</h2>
+      <p>Today's temperature throughout the day</p>
+      <span class="badge">Today, every 3 hours</span>
+
+      <div class="chart" id="chart" data-city="delhi">
+        <div class="chart-scale" aria-hidden="true">
+          <span>35°</span>
+          <span>28°</span>
+          <span>21°</span>
+          <span>14°</span>
+          <span>7°</span>
+          <span>0°</span>
+        </div>
+        <div class="chart-bars" id="chart-bars">
+          <div class="bar-item"><span class="bar" style="height: 40.0%;"></span><small>14°</small><small>6 AM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 54.3%;"></span><small>19°</small><small>9 AM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 71.4%;"></span><small>25°</small><small>12 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 71.4%;"></span><small>25°</small><small>3 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 60.0%;"></span><small>21°</small><small>6 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 51.4%;"></span><small>18°</small><small>9 PM</small></div>
+        </div>
+      </div>
+      <p class="note">Temperature · Illustrative forecast data</p>
+      <p class="recommendation" data-tpl="{delhi.trendText} Clear winter skies mean cool mornings and a warm afternoon, so a light layer is useful at both ends of the day.">New Delhi starts the day near 14° around 5 AM, warms to a high of 26° by 1 PM, then eases back to 18° by 9 PM. Clear winter skies mean cool mornings and a warm afternoon, so a light layer is useful at both ends of the day.</p>
+    </section>
+
+    <!-- Quick facts about the city -->
+    <section class="city-facts" id="city-facts">
+      <p class="eyebrow">KNOW THE CITY</p>
+      <h2>New Delhi quick facts</h2>
+      <dl class="fact-grid">
+        <div class="fact">
+          <dt>📍 State</dt>
+          <dd>Delhi (a Union Territory and India's capital)</dd>
+        </div>
+        <div class="fact">
+          <dt>🌊 Located on</dt>
+          <dd>The banks of the Yamuna River</dd>
+        </div>
+        <div class="fact">
+          <dt>🗓️ Best time to visit</dt>
+          <dd>October to March</dd>
+        </div>
+        <div class="fact">
+          <dt>🏛️ Famous for</dt>
+          <dd>India Gate, Red Fort, Qutub Minar, Humayun's Tomb and Chandni Chowk street food</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Travel tips -->
+    <section class="city-tips" id="city-tips">
+      <p class="eyebrow">BEFORE YOU GO</p>
+      <h2>Travel tips for today</h2>
+      <div class="card-row">
+        <article class="card">
+          <span class="card-icon">🧥</span>
+          <h4>Layer up</h4>
+          <p>Mornings and evenings are cool, while afternoons turn pleasantly warm.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">😷</span>
+          <h4>Check the air</h4>
+          <p>On days with a high AQI, carry a mask and keep outdoor exercise light.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🏰</span>
+          <h4>See the sights early</h4>
+          <p>Visit Red Fort and Humayun's Tomb in the morning, before the crowds.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🥘</span>
+          <h4>Eat in Old Delhi</h4>
+          <p>Chandni Chowk is the place for parathas, chaat and sweets.</p>
+        </article>
+      </div>
+      <p class="note">Weather values are illustrative sample data, not live readings.</p>
+    </section>
+
+    <!-- Sunrise and sunset -->
+    <section class="sun-times" id="sun-times">
+      <p class="eyebrow">DAYLIGHT</p>
+      <h2>New Delhi sunrise &amp; sunset</h2>
+      <p>Today's sun timings for New Delhi</p>
+
+      <div class="sun-card" id="sun-card" data-city="delhi">
+        <svg class="sun-arc" viewBox="0 0 400 170" role="img" aria-label="The sun's path across the sky">
+          <defs>
+            <radialGradient id="sun-glow">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect class="sun-ground" x="0" y="140" width="400" height="30"/>
+          <path class="sun-arc-track" pathLength="100" d="M 30 140 A 170 110 0 0 1 370 140"/>
+          <path class="sun-arc-done" id="sun-arc-done" pathLength="100" stroke-dasharray="50 100" d="M 30 140 A 170 110 0 0 1 370 140"/>
+          <line class="sun-horizon" x1="0" y1="140" x2="400" y2="140"/>
+          <g id="sun-marker" transform="translate(200 30)">
+            <circle r="30" fill="url(#sun-glow)"/>
+            <circle class="sun-disc" r="11"/>
+          </g>
+          <text id="moon-marker" x="200" y="42" text-anchor="middle" font-size="26" style="display: none;">🌙</text>
+        </svg>
+
+        <p class="sun-status" id="sun-status">Sunrise at 07:01 AM and sunset at 05:25 PM.</p>
+
+        <div class="sun-stats">
+          <div><span class="sun-icon" aria-hidden="true">🌅</span><p>Sunrise</p><strong id="sun-rise">07:01 AM</strong></div>
+          <div><span class="sun-icon" aria-hidden="true">🌇</span><p>Sunset</p><strong id="sun-set">05:25 PM</strong></div>
+          <div><span class="sun-icon" aria-hidden="true">⏳</span><p>Daylight</p><strong id="sun-length">10 h 24 min</strong></div>
+        </div>
+      </div>
+      <p class="note">Sun times are approximate sample values for early December.</p>
+    </section>
+
+    <!-- Navigation links -->
+    <section class="back-row" id="back-row">
+      <a href="index.html" class="link-more">← Back to Home</a>
+      <a href="forecast.html" class="link-more">Full forecast →</a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check. Plan better, wherever you go.</p>
+    <p class="note">Weather values shown are illustrative sample data.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

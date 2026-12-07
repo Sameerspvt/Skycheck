@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chandigarh Weather | Sky Check</title>
+  <meta name="description" content="Today's weather in Chandigarh with highlights, quick facts and travel tips.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html">◎ Cities</a></li>
+        <li><a href="atmosphere.html">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html">✔ Trip Planner</a></li>
+        <li><a href="about.html">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- City banner -->
+    <section class="page-heading city-banner" id="page-heading">
+      <p class="eyebrow">CITY WEATHER</p>
+      <h1>Chandigarh Weather</h1>
+      <p>Your weather update for Chandigarh, Punjab and Haryana (Union Territory).</p>
+      <p class="location">📍 Chandigarh, India</p>
+      <p class="date" data-tpl="{date.short}">SUNDAY, DECEMBER 6</p>
+    </section>
+
+    <!-- Current weather -->
+    <section class="current-weather" id="current-weather">
+      <h2 data-day="Cool and misty, light clouds." data-night="Cold and misty night.">Cool and misty, light clouds.</h2>
+      <p data-day="A crisp day for the planned city at the foot of the Shivaliks." data-night="Wrap up warm in the planned city by the Shivaliks.">A crisp day for the planned city at the foot of the Shivaliks.</p>
+      <div class="temp-box">
+        <span class="temp" data-tpl="{chandigarh.temp}°C">19°C</span>
+        <span class="feels" data-tpl="Feels like {chandigarh.feels}°C">Feels like 18°C</span>
+        <span class="range" data-tpl="↑ {chandigarh.high}°C &nbsp; ↓ {chandigarh.low}°C">↑ 22°C &nbsp; ↓ 9°C</span>
+        <span class="icon" data-day="🌥️" data-night="🌙">🌥️</span>
+      </div>
+    </section>
+
+    <!-- Today's highlights -->
+    <section class="highlights" id="highlights">
+      <p class="eyebrow">AT A GLANCE</p>
+      <h2>Today's highlights</h2>
+      <div class="card-row">
+        <article class="card stat">
+          <span class="card-icon">💧</span>
+          <p>Humidity</p>
+          <h3 data-tpl="{chandigarh.humidity}%">60%</h3>
+          <small>Comfortable levels</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌬️</span>
+          <p>Wind speed</p>
+          <h3 data-tpl="{chandigarh.wind} km/h">7 km/h</h3>
+          <small>Light breeze</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">🌧️</span>
+          <p>Precipitation</p>
+          <h3 data-tpl="{chandigarh.precip} mm">0 mm</h3>
+          <small>No precipitation expected</small>
+        </article>
+        <article class="card stat">
+          <span class="card-icon">👁️</span>
+          <p>Visibility</p>
+          <h3 data-tpl="{chandigarh.visibility} km">5 km</h3>
+          <small>Reduced by morning mist</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- Air quality (same graphic as the Air & Atmosphere page, with Chandigarh's own reading) -->
+    <section class="air-quality" id="air-quality">
+      <p class="eyebrow">AIR QUALITY</p>
+      <h2>Chandigarh air quality</h2>
+      <p>Illustrative AQI reading for Chandigarh</p>
+
+      <div class="aqi-box">
+        <h3 data-tpl="{chandigarh.aqi} AQI">132 AQI</h3>
+        <span class="badge" data-tpl="{chandigarh.aqiLabel}">Moderate</span>
+        <p data-tpl="{chandigarh.aqiAdvice}">People with asthma or heart conditions, children and older adults may feel discomfort on long outdoor exposure.</p>
+      </div>
+
+      <div class="aqi-meter">
+        <div class="aqi-track">
+          <span class="aqi-marker" data-aqi-marker="chandigarh" style="left: 26.4%;">132</span>
+        </div>
+        <div class="aqi-ticks" aria-hidden="true">
+          <span style="left: 0%;">0</span>
+          <span style="left: 10%;">50</span>
+          <span style="left: 20%;">100</span>
+          <span style="left: 40%;">200</span>
+          <span style="left: 60%;">300</span>
+          <span style="left: 80%;">400</span>
+          <span style="left: 100%;">500</span>
+        </div>
+        <small>Sample index on India's CPCB scale</small>
+      </div>
+      <p class="recommendation">Cold winter nights and mist can trap pollution near the ground in Chandigarh, so mornings are often the haziest time.</p>
+    </section>
+
+    <!-- Temperature trend (same chart as the Forecast page, with Chandigarh's own temperatures) -->
+    <section class="trends" id="trends">
+      <p class="eyebrow">WEATHER ANALYSIS</p>
+      <h2>Chandigarh temperature trend</h2>
+      <p>Today's temperature throughout the day</p>
+      <span class="badge">Today, every 3 hours</span>
+
+      <div class="chart" id="chart" data-city="chandigarh">
+        <div class="chart-scale" aria-hidden="true">
+          <span>35°</span>
+          <span>28°</span>
+          <span>21°</span>
+          <span>14°</span>
+          <span>7°</span>
+          <span>0°</span>
+        </div>
+        <div class="chart-bars" id="chart-bars">
+          <div class="bar-item"><span class="bar" style="height: 25.7%;"></span><small>9°</small><small>6 AM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 40.0%;"></span><small>14°</small><small>9 AM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 60.0%;"></span><small>21°</small><small>12 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 60.0%;"></span><small>21°</small><small>3 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 48.6%;"></span><small>17°</small><small>6 PM</small></div>
+          <div class="bar-item"><span class="bar" style="height: 37.1%;"></span><small>13°</small><small>9 PM</small></div>
+        </div>
+      </div>
+      <p class="note">Temperature · Illustrative forecast data</p>
+      <p class="recommendation" data-tpl="{chandigarh.trendText} Cold mornings warm up under the sun, then drop quickly after sunset.">Chandigarh starts the day near 9° around 5 AM, warms to a high of 22° by 1 PM, then eases back to 13° by 9 PM. Cold mornings warm up under the sun, then drop quickly after sunset.</p>
+    </section>
+
+    <!-- Quick facts about the city -->
+    <section class="city-facts" id="city-facts">
+      <p class="eyebrow">KNOW THE CITY</p>
+      <h2>Chandigarh quick facts</h2>
+      <dl class="fact-grid">
+        <div class="fact">
+          <dt>📍 State</dt>
+          <dd>A Union Territory, shared capital of Punjab and Haryana</dd>
+        </div>
+        <div class="fact">
+          <dt>🏞️ Located on</dt>
+          <dd>The foothills of the Shivalik range</dd>
+        </div>
+        <div class="fact">
+          <dt>🗓️ Best time to visit</dt>
+          <dd>October to March</dd>
+        </div>
+        <div class="fact">
+          <dt>🏛️ Famous for</dt>
+          <dd>Rock Garden, Sukhna Lake, Rose Garden and Le Corbusier's Capitol Complex</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Travel tips -->
+    <section class="city-tips" id="city-tips">
+      <p class="eyebrow">BEFORE YOU GO</p>
+      <h2>Travel tips for today</h2>
+      <div class="card-row">
+        <article class="card">
+          <span class="card-icon">🧥</span>
+          <h4>Dress warm</h4>
+          <p>Mornings and nights are cold, so bring a proper jacket and a scarf.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🚗</span>
+          <h4>Drive carefully</h4>
+          <p>Morning mist can cut visibility, so go slowly on highways.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🪨</span>
+          <h4>Rock Garden</h4>
+          <p>Visit in the late morning once the mist clears and the sun is out.</p>
+        </article>
+        <article class="card">
+          <span class="card-icon">🌅</span>
+          <h4>Sukhna Lake sunset</h4>
+          <p>A walk by the lake in the evening is a calm way to end the day.</p>
+        </article>
+      </div>
+      <p class="note">Weather values are illustrative sample data, not live readings.</p>
+    </section>
+
+    <!-- Sunrise and sunset -->
+    <section class="sun-times" id="sun-times">
+      <p class="eyebrow">DAYLIGHT</p>
+      <h2>Chandigarh sunrise &amp; sunset</h2>
+      <p>Today's sun timings for Chandigarh</p>
+
+      <div class="sun-card" id="sun-card" data-city="chandigarh">
+        <svg class="sun-arc" viewBox="0 0 400 170" role="img" aria-label="The sun's path across the sky">
+          <defs>
+            <radialGradient id="sun-glow">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect class="sun-ground" x="0" y="140" width="400" height="30"/>
+          <path class="sun-arc-track" pathLength="100" d="M 30 140 A 170 110 0 0 1 370 140"/>
+          <path class="sun-arc-done" id="sun-arc-done" pathLength="100" stroke-dasharray="50 100" d="M 30 140 A 170 110 0 0 1 370 140"/>
+          <line class="sun-horizon" x1="0" y1="140" x2="400" y2="140"/>
+          <g id="sun-marker" transform="translate(200 30)">
+            <circle r="30" fill="url(#sun-glow)"/>
+            <circle class="sun-disc" r="11"/>
+          </g>
+          <text id="moon-marker" x="200" y="42" text-anchor="middle" font-size="26" style="display: none;">🌙</text>
+        </svg>
+
+        <p class="sun-status" id="sun-status">Sunrise at 07:12 AM and sunset at 05:20 PM.</p>
+
+        <div class="sun-stats">
+          <div><span class="sun-icon" aria-hidden="true">🌅</span><p>Sunrise</p><strong id="sun-rise">07:12 AM</strong></div>
+          <div><span class="sun-icon" aria-hidden="true">🌇</span><p>Sunset</p><strong id="sun-set">05:20 PM</strong></div>
+          <div><span class="sun-icon" aria-hidden="true">⏳</span><p>Daylight</p><strong id="sun-length">10 h 08 min</strong></div>
+        </div>
+      </div>
+      <p class="note">Sun times are approximate sample values for early December.</p>
+    </section>
+
+    <!-- Navigation links -->
+    <section class="back-row" id="back-row">
+      <a href="index.html" class="link-more">← Back to Home</a>
+      <a href="forecast.html" class="link-more">Full forecast →</a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check. Plan better, wherever you go.</p>
+    <p class="note">Weather values shown are illustrative sample data.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

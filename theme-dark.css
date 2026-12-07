@@ -1,0 +1,78 @@
+/* =====================================================
+   SKY CHECK : theme-dark.css
+   Second colour theme (used when the "Switch theme" button is pressed)
+
+   Original theme  ->  This theme
+   orange (accent) ->  red
+   white (surface) ->  black
+   blue / indigo   ->  gray
+
+   This file loads AFTER style.css, so it only needs to
+   replace the colours. Layout stays exactly the same.
+   ===================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;            /* page background: black */
+  --surface: #151515;       /* cards: near-black */
+  --surface-soft: #232323;  /* soft highlight areas: dark gray */
+  --ink: #f2f2f2;           /* main text: almost white */
+  --muted: #a6a6a6;         /* secondary text: gray */
+  --accent: #e5232b;        /* red (was orange) */
+  --accent-2: #9a9a9a;      /* gray (was indigo/blue) */
+  --line: #2f2f2f;          /* borders */
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --hero: linear-gradient(135deg, #ff4d4d 0%, #c4161c 50%, #5a0a0e 100%);
+  --night: linear-gradient(145deg, #0f0f0f 0%, #2e2e2e 100%);
+}
+
+/* Text that used a light-indigo colour in the old dark theme */
+html[data-theme="dark"] .stat h3,
+html[data-theme="dark"] .city-card strong,
+html[data-theme="dark"] .day-list li strong:last-child {
+  color: #d0d0d0;
+}
+
+html[data-theme="dark"] .hit-list .deg,
+html[data-theme="dark"] .day-points a,
+html[data-theme="dark"] .place-body a,
+html[data-theme="dark"] .link-more {
+  color: #d0d0d0;
+}
+
+/* Table header: dark gray with white text */
+html[data-theme="dark"] .comparison th {
+  background: #3a3a3a;
+  color: #ffffff;
+}
+
+/* Buttons: red glow instead of orange */
+html[data-theme="dark"] .button:hover,
+html[data-theme="dark"] button[type="submit"]:hover,
+html[data-theme="dark"] #ready-btn:hover {
+  box-shadow: 0 8px 18px rgba(229, 35, 43, 0.4);
+}
+
+/* "You're all set" message */
+html[data-theme="dark"] .success {
+  background: #16261b;
+  color: #7ee2a0;
+}
+
+/* Active menu item and the white circle on city banners */
+html[data-theme="dark"] .navbar nav a.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .city-banner::after {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Sunrise / sunset card: evening-sky colours */
+html[data-theme="dark"] {
+  --sun-sky-top: #3b2214;
+  --sun-sky-bottom: #171717;
+  --sun-ground: #262626;
+}

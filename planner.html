@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Planner | Sky Check</title>
+  <meta name="description" content="Tell Sky Check where you want to go and get a place overview and a simple day-by-day trip plan.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+
+  <!-- ========== NAVIGATION (same on every page) ========== -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="logo">Sky Check</a>
+    <button id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">⌂ Home</a></li>
+        <li><a href="forecast.html">▦ Forecast</a></li>
+        <li><a href="cities.html">◎ Cities</a></li>
+        <li><a href="atmosphere.html">◈ Air &amp; Atmosphere</a></li>
+        <li><a href="planner.html" class="active" aria-current="page">✔ Trip Planner</a></li>
+        <li><a href="about.html">ⓘ About</a></li>
+        <li><a href="contact.html">✉ Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main" id="content" tabindex="-1">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <span class="tagline">Plan your day with confidence.</span>
+      <button id="theme-toggle">◐ Dark</button>
+    </div>
+
+    <!-- Page heading -->
+    <section class="page-heading" id="page-heading">
+      <p class="eyebrow">YOUR TRAVEL GUIDE</p>
+      <h1>Trip Planner</h1>
+      <p>Tell us where you want to go and how you like to travel. We'll put together an overview of the place and a simple plan for your days.</p>
+    </section>
+
+    <!-- Question form -->
+    <section class="planner" id="planner">
+      <p class="eyebrow">TELL US ABOUT YOUR TRIP</p>
+      <h2>Where would you like to go?</h2>
+
+      <form id="planner-form" class="planner-form">
+
+        <label for="place">Destination</label>
+        <input type="text" id="place" name="place" placeholder="For example: Jaipur, Goa, Manali, Paris" required>
+
+        <div class="form-grid">
+          <div>
+            <label for="days">How many days?</label>
+            <input type="number" id="days" name="days" min="1" max="10" value="3" required>
+          </div>
+
+          <div>
+            <label for="month">When are you travelling?</label>
+            <select id="month" name="month">
+              <option value="">Not sure yet</option>
+              <option>January</option>
+              <option>February</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+              <option>August</option>
+              <option>September</option>
+              <option>October</option>
+              <option>November</option>
+              <option>December</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="company">Who is travelling?</label>
+            <select id="company" name="company">
+              <option value="solo">Just me</option>
+              <option value="couple">Couple</option>
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="budget">Budget</label>
+            <select id="budget" name="budget">
+              <option value="budget">Budget friendly</option>
+              <option value="mid" selected>Mid-range</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="style">Travel style</label>
+            <select id="style" name="style">
+              <option value="relaxed">Relaxed</option>
+              <option value="adventure">Adventure</option>
+              <option value="cultural">Culture and history</option>
+              <option value="food">Food lover</option>
+              <option value="nature">Nature</option>
+              <option value="family">Family fun</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="notes">Describe your dream trip (optional)</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="For example: I love old forts, quiet cafes and sunsets. I don't like crowds."></textarea>
+
+        <button type="submit" id="plan-btn">Plan my trip →</button>
+      </form>
+    </section>
+
+    <!-- Results (filled in by planner.js) -->
+    <section class="planner-results" id="planner-results" aria-live="polite" hidden></section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Sky Check. Plan better, wherever you go.</p>
+    <p class="note">Place details come from Wikipedia. Always check prices, timings and travel advisories before you book.</p>
+    <p class="footer-brand">SKY CHECK</p>
+    <p>EXPLORE • PLAN • TRAVEL</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="planner.js"></script>
+</body>
+</html>
